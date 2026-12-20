@@ -1,0 +1,14 @@
+{
+  "name": "memory-network",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A governed multi-agent memory network demo for MemoraX Hackathon T5 × T7",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

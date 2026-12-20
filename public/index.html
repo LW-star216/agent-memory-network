@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151d">
+<title>记忆网络 · Agent 协作控制台</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail"><div class="logo">MN<span>✳</span></div><div class="rail-nav"><button class="rail-btn active" data-view="network" title="记忆网络">⌘</button><button class="rail-btn" data-view="memories" title="记忆台账">▤</button><button class="rail-btn" data-view="handoffs" title="交接协议">⇄</button><button class="rail-btn" data-view="conflicts" title="冲突裁决">⚖</button><button class="rail-btn" data-view="audit" title="审计账本">◷</button></div><div class="rail-bottom"><span class="avatar">AX</span></div></aside>
+  <main class="main">
+    <header class="top"><div><div class="eyebrow">MEMORY NETWORK / GOVERNANCE LAYER</div><h1>Agent 记忆网络</h1></div><div class="top-right"><div id="serviceStatus" class="service-pill"><i></i><span>连接中</span></div><button id="newMemoryBtn" class="button primary">＋ 新建记忆</button></div></header>
+    <div class="scenario"><div class="scenario-mark">↗</div><div><strong>路演项目 · 跨 Agent 协作</strong><p>从证据调研到方案决策，再到可执行交付。每次交接可追溯，每次记忆变更都能看见影响。</p></div><span class="seed-note">种子历史已标注</span></div>
+    <div class="metrics" id="metrics"></div>
+    <section id="view-network" class="view active"><div class="section-title"><div><h2>记忆拓扑</h2><p>记忆通过引用关系驱动交接；源信息变更会沿依赖边传播。</p></div><div class="legend"><span><i class="dot violet"></i>调研</span><span><i class="dot blue"></i>策略</span><span><i class="dot mint"></i>交付</span><span><i class="line"></i>引用 / 派生</span></div></div><div class="network-layout"><div class="network-card"><div class="network-canvas" id="networkCanvas"></div><div class="network-foot"><span>可见范围：核心共享 · 专项隔离</span><span id="edgeCount">— 条有效关系</span></div></div><aside class="side-stack"><div class="panel-card"><div class="panel-head"><div><span class="overline">ACTIVE HANDOFF</span><h3>最近一次交接</h3></div><span class="status-tag good">可继承</span></div><div id="latestHandoff"></div><button class="text-button" data-goto="handoffs">查看交接协议 →</button></div><div class="panel-card"><div class="panel-head"><div><span class="overline">GOVERNANCE QUEUE</span><h3>待处理冲突</h3></div><span id="conflictBadge" class="count-badge">0</span></div><div id="conflictPeek"></div><button class="text-button" data-goto="conflicts">进入裁决 →</button></div></aside></div><div class="section-title lower"><div><h2>最近活跃记忆</h2><p>点击条目查看来源、依赖与生命周期。</p></div><button class="text-button" data-goto="memories">打开记忆台账 →</button></div><div id="recentMemories" class="recent-grid"></div></section>
+    <section id="view-memories" class="view"><div class="section-title"><div><h2>记忆台账</h2><p>查看来源与引用。修改或删除前先预览影响范围。</p></div><div class="filters"><select id="statusFilter"><option value="">全部状态</option><option value="active">有效</option><option value="stale">待更新</option><option value="deleted">已撤回</option></select><select id="domainFilter"><option value="">全部记忆域</option><option value="research">调研</option><option value="strategy">策略</option><option value="delivery">交付</option><option value="project">项目核心</option></select></div></div><div class="ledger-layout"><div id="memoryList" class="memory-list"></div><aside id="memoryDetail" class="panel-card detail-card"><div class="empty-state">选择一条记忆查看详情</div></aside></div></section>
+    <section id="view-handoffs" class="view"><div class="section-title"><div><h2>交接协议</h2><p>结构化摘要传递任务焦点，引用源记忆而非复制聊天记录。</p></div><button id="createHandoffBtn" class="button primary">＋ 创建交接</button></div><div id="handoffList" class="stack-list"></div></section>
+    <section id="view-conflicts" class="view"><div class="section-title"><div><h2>冲突裁决</h2><p>并列呈现不同 Agent 的主张、证据与时间，由用户选择如何继续。</p></div></div><div id="conflictList" class="stack-list"></div></section>
+    <section id="view-audit" class="view"><div class="section-title"><div><h2>审计账本</h2><p>记录谁在何时做了什么，以及影响了哪些记忆关系。</p></div></div><div id="auditList" class="timeline"></div></section>
+    <footer><span>MEMORY NETWORK <b>·</b> T5 治理 × T7 协作</span><span id="providerFoot">本地数据已持久化</span></footer>
+  </main>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast"></div>
+<script src="/app.js" type="module"></script>
+</body></html>
